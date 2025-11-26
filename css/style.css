@@ -1,0 +1,386 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* Move the soft silver-white gradient to the page background so it covers the whole viewport */
+  background-image: linear-gradient(180deg, #ffffff 0%, #fbfbfc 30%, #f6f7f9 70%, #f0f2f5 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #fafafa; /* fallback */
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  position: relative; /* for pseudo-elements and overlays */
+  color: #fff;
+  padding: 12px 0 2rem 0;
+  text-align: center;
+  /* Rich gradient base */
+  background-image: linear-gradient(135deg, #b01128 0%, #8b1c2c 45%, #5b0613 100%),
+                    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.02) 100%);
+  background-blend-mode: overlay, multiply;
+  border-bottom: 4px solid rgba(212, 175, 55, 0.08); /* thin gold line */
+  overflow: hidden;
+}
+
+.header-content {
+  max-width: 100%;
+  margin: 0 auto 0 auto;
+  padding: 0 1rem;
+}
+
+.logo {
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: 0.5rem;
+  /* Gold gradient text with subtle shadow for more character */
+  background: linear-gradient(90deg, #ffd700, #ffecb3 60%, #ffd700 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+.tagline {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.2rem;
+  opacity: 0.9;
+}
+
+/* Decorative textured and motif overlays for header */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* subtle diagonal stripes */
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 6px),
+    /* faint seigaiha-like wave motif (inline SVG data-uri) */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.08' stroke-width='1'><path d='M0 40 q24 -24 48 0 q24 -24 48 0 q24 -24 48 0 q24 -24 48 0' /></g></svg>");
+  background-repeat: repeat-x, repeat-x;
+  background-position: 0 -6px, 0 0;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* A gold accent glow at top-right for visual richness */
+header::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -15%;
+  width: 45%;
+  height: 60%;
+  background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.12), rgba(212,175,55,0.05) 15%, rgba(212,175,55,0.02) 40%, transparent 60%);
+  transform: rotate(18deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Make sure header content is above decorative overlays */
+.header-content { position: relative; z-index: 2; }
+
+/* Main Content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  /* Make main transparent so the `body` gradient is visible edge-to-edge */
+  background: transparent;
+  overflow: visible;
+}
+
+/* faint textured overlay to give a soft textile feel */
+/* add a very subtle page-wide textured overlay on the body */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, rgba(0,0,0,0.01) 1px, rgba(0,0,0,0.01) 6px);
+  opacity: 0.035; /* keep very subtle */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure the actual content sits above decorative overlay */
+main > * { position: relative; z-index: 2; }
+
+/* Slightly lift product cards on top of the gradient to ensure legibility */
+.product-card {
+  border: 1px solid rgba(0,0,0,0.04);
+  background: #fff; /* keep cards white on top of main gradient */
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 1rem 2rem;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-weight: 600;
+}
+
+.tab-btn:hover {
+  color: #c41e3a;
+}
+
+.tab-btn.active {
+  color: #c41e3a;
+  border-bottom-color: #c41e3a;
+  font-weight: 600;
+}
+
+/* Product Grid */
+.products-container {
+  min-height: 400px;
+}
+
+.product-grid {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.product-grid.active {
+  display: grid;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-name {
+  padding: 1rem 1rem 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.product-price {
+  padding: 0 1rem 1rem;
+  font-size: 1rem;
+  color: #c41e3a;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  color: #fff;
+  margin-top: 4rem;
+  /* Match header gradient + subtle texture */
+  background-image: linear-gradient(135deg, #b01128 0%, #8b1c2c 45%, #5b0613 100%),
+                    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.02) 100%);
+  background-blend-mode: overlay, multiply;
+  border-top: 4px solid rgba(212, 175, 55, 0.08);
+  overflow: hidden;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Ensure visual layers for decorative overlays */
+.footer-content { position: relative; z-index: 2; }
+
+/* Decorative motif and stripe overlay like header */
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 6px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.06' stroke-width='1'><path d='M0 40 q24 -24 48 0 q24 -24 48 0 q24 -24 48 0 q24 -24 48 0' /></g></svg>");
+  background-repeat: repeat-x, repeat-x;
+  background-position: 0 -6px, 0 0;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle golden glow in the footer's lower-left for symmetry */
+footer::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  bottom: -10%;
+  width: 40%;
+  height: 60%;
+  background: radial-gradient(circle at 30% 70%, rgba(212,175,55,0.10), rgba(212,175,55,0.04) 25%, rgba(212,175,55,0.02) 40%, transparent 60%);
+  transform: rotate(-8deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer-brand {
+  color: #fff; /* fallback */
+  font-size: 1rem;
+  font-weight: 700;
+  /* Gradient text similar to header logo */
+  background: linear-gradient(90deg, #ffd700, #ffecb3 60%, #ffd700 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+.contact-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff; /* icons fallback */
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.contact-item:hover {
+  color: #d4af37;
+}
+
+.contact-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Keep icons white while text gets gradient */
+.contact-item .contact-icon { color: #fff; }
+
+/* Give the contact text the golden gradient (keeps icons consistent) */
+.contact-item span {
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .contact-item {
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 2.5rem;
+  }
+}
